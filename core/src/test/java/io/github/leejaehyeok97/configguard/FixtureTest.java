@@ -22,7 +22,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 /**
- * 명세 6.15의 fixture 8개. 각 fixture의 {@code expected.txt}와 Finding 목록이 <b>정확히</b> 같아야 한다. 빠진 것은 미탐, 남는
+ * 명세 6.15의 fixture 9개. 각 fixture의 {@code expected.txt}와 Finding 목록이 <b>정확히</b> 같아야 한다. 빠진 것은 미탐, 남는
  * 것은 오탐이다.
  */
 class FixtureTest {
@@ -73,6 +73,7 @@ class FixtureTest {
         "config-properties",
         "conditional",
         "profiles",
+        "profile-drift",
         "env-placeholder",
         "relaxed-binding",
         "unanalyzable",

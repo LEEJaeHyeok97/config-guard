@@ -3,6 +3,8 @@
 Spring Boot 애플리케이션이 배포 전에 환경별 설정 누락을 잡아내도록 하는 Gradle 플러그인 + GitHub Action. 이 문서는 Claude Code가 구현할 때 따르는 기준 문서다. 범위 밖의 기능은 만들지 않는다.
 
 > 원문은 일반 텍스트로 전달되었다. 이 파일은 내용을 바꾸지 않고 Markdown 구조(제목, 표, 코드 블록)만 복원한 것이다.
+>
+> 2026-12-01(M11): 사용자 결정으로 프로필 간 비교(CG006)를 목표와 범위에 추가했다. 바뀐 곳: 1장 목표, 2장 범위, 5장 규칙 ID, 6.5, 6.15.
 
 ## 1. 배경과 목표
 
@@ -13,6 +15,8 @@ Spring Boot 애플리케이션이 배포 전에 환경별 설정 누락을 잡�
 ### 목표 (단 하나)
 
 "코드가 요구하는 설정 키"와 "환경별로 실제 제공되는 설정 키"를 정적으로 비교해서, 누락을 CI(Continuous Integration, 지속적 통합) 단계에서 실패시킨다.
+
+또한 환경끼리(예: dev와 prod) 제공되는 설정 키(설정 파일 키 + 환경변수 이름)를 비교해서, 한 환경에만 있는 키를 CI 단계에서 실패시킨다. (M11 추가)
 
 ### 성공 기준
 
@@ -29,6 +33,7 @@ Spring Boot 애플리케이션이 배포 전에 환경별 설정 누락을 잡�
 - 설정 값 안의 플레이스홀더(`${DB_URL}`)가 요구하는 환경변수 이름 추적
 - 환경변수 이름 목록 입력: 사용자가 지정한 파일(.env 형식 또는 키 이름만 한 줄씩 적은 파일)
 - Relaxed binding(느슨한 바인딩) 정규화
+- 프로필 간 제공 키 비교: 설정 파일 키와 환경변수 이름을 합쳐서 비교 (M11 추가)
 - 리포트 출력: 콘솔, Markdown(PR 코멘트용), JSON
 - Gradle 플러그인 + GitHub Action
 - 단독 실행 CLI(Command Line Interface) — 사람과 LLM(Large Language Model) 에이전트가 모두 쓰는 1차 인터페이스
@@ -130,6 +135,7 @@ record Suggestion(
 | CG003 | CONDITIONAL_KEY | WARNING |
 | CG004 | UNUSED_KEY | INFO |
 | CG005 | UNANALYZABLE | INFO |
+| CG006 | PROFILE_DRIFT | ERROR |
 
 규칙 ID는 한 번 공개하면 의미를 바꾸지 않는다. 규칙마다 `docs/reference/rules/CGxxx.md`가 있어야 한다.
 
@@ -208,6 +214,17 @@ Spring Boot relaxed binding 규칙을 따른다.
 
 - UNUSED_KEY 판정에서 `spring.*`, `server.*`, `management.*`, `logging.*` 등 프레임워크 키는 제외한다. 제외 prefix 목록은 상수로 관리하고 DSL로 추가할 수 있다.
 - `ignoreKeys`(DSL)에 있는 키는 모든 판정에서 제외한다. glob(`payment.*`)을 지원한다.
+
+프로필끼리 (M11 추가, 검사하는 프로필이 2개 이상일 때):
+
+| 조건 | Finding |
+|---|---|
+| 다른 프로필에는 제공되는데 이 프로필에는 제공되지 않는 키 | ERROR PROFILE_DRIFT (없는 쪽 프로필에 보고) |
+
+- 프로필이 제공하는 키 = 유효 키 집합 ∪ 환경변수 이름을 relaxed binding으로 바꾼 키. relaxed binding으로 비교한다.
+- 제외: 그 프로필 설정 값의 `${ENV}`가 참조하는 환경변수, 프로필 활성화 키(`spring.profiles.*`, `spring.config.activate.*`), 같은 프로필·같은 키로 이미 나온 MISSING_KEY / MISSING_ENV_VAR / CONDITIONAL_KEY.
+- 리스트 원소는 리스트 단위로 묶어 비교한다 (`hosts[0]` → `hosts`).
+- 환경변수 목록 파일이 없는 프로필에는 "다른 프로필에서 환경변수로만 제공되는 키"를 보고하지 않는다.
 
 ### 6.6 리포트 (report)
 
@@ -348,6 +365,7 @@ Agent Skill이 실제로 도움이 되는지 숫자로 보여 준다.
   - `env-placeholder`: `${DB_URL}` 충족 / 미충족
   - `relaxed-binding`: 환경변수로 직접 제공되는 키
   - `unanalyzable`: SpEL, 동적 키
+  - `profile-drift`: 프로필 간 설정 파일 키·환경변수 차이, 참조 환경변수·활성화 키·리스트 길이 제외, CG001과 중복 없음 (M11 추가)
   - `secret-leak`: 설정 값에 `SUPER_SECRET_VALUE_123`을 넣고 콘솔/MD/JSON 어디에도 이 문자열이 없음을 검증
 - gradle-plugin: Gradle TestKit으로 samples/ 프로젝트에 대해 태스크 성공/실패, 리포트 파일 생성 검증
 
@@ -365,6 +383,7 @@ Agent Skill이 실제로 도움이 되는지 숫자로 보여 준다.
 - **M8 GitHub Action + 샘플 + e2e**
 - **M9 문서**: README, guide, reference(규칙별 문서), Agent Skill, llms.txt, CHANGELOG, 릴리스 워크플로
 - **M10 (선택) Skill 평가**: evals/
+- **M11 프로필 간 비교** (2026-12-01 추가): CG006 PROFILE_DRIFT, profile-drift fixture, 규칙 문서
 
 ## 8. Claude Code 작업 규칙
 

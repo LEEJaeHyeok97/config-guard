@@ -1,0 +1,8 @@
+mail:
+  host: smtp.internal
+hosts:
+  - a.internal
+payment:
+  url: https://pay.internal
+timeouts:
+  read-ms: 3000

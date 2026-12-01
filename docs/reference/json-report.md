@@ -36,7 +36,7 @@
 
 | 필드 | 설명 |
 |---|---|
-| `findings[].ruleId` | `CG001`~`CG005`. 공개 후 의미를 바꾸지 않는다. 설명: `docs/reference/rules/<ruleId>.md`, `config-guard explain <ruleId>` |
+| `findings[].ruleId` | `CG001`~`CG006`. 공개 후 의미를 바꾸지 않는다. 설명: `docs/reference/rules/<ruleId>.md`, `config-guard explain <ruleId>` |
 | `findings[].profile` | 대상 프로필. 프로필과 무관한 결과(분석 불가, 기본 파일의 미사용 키)는 `"*"` |
 | `findings[].key` | 정규형 설정 키. CG002는 환경변수 이름. 모르면 `""` |
 | `findings[].location` | 프로젝트 루트 기준 상대 경로와 1부터 시작하는 라인. 모르면 `null` |

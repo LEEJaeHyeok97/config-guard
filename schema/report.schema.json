@@ -28,8 +28,8 @@
       "required": ["ruleId", "rule", "severity", "profile", "key", "location", "message", "suggestions"],
       "additionalProperties": false,
       "properties": {
-        "ruleId": { "enum": ["CG001", "CG002", "CG003", "CG004", "CG005"], "description": "규칙 ID. 공개 후 의미를 바꾸지 않는다. docs/reference/rules/<ruleId>.md" },
-        "rule": { "enum": ["MISSING_KEY", "MISSING_ENV_VAR", "CONDITIONAL_KEY", "UNUSED_KEY", "UNANALYZABLE"] },
+        "ruleId": { "enum": ["CG001", "CG002", "CG003", "CG004", "CG005", "CG006"], "description": "규칙 ID. 공개 후 의미를 바꾸지 않는다. docs/reference/rules/<ruleId>.md" },
+        "rule": { "enum": ["MISSING_KEY", "MISSING_ENV_VAR", "CONDITIONAL_KEY", "UNUSED_KEY", "UNANALYZABLE", "PROFILE_DRIFT"] },
         "severity": { "enum": ["ERROR", "WARNING", "INFO"] },
         "profile": { "type": "string", "minLength": 1, "description": "대상 프로필. 프로필과 무관한 결과는 \"*\"." },
         "key": { "type": "string", "description": "정규형 설정 키. CG002는 환경변수 이름. 알 수 없으면 빈 문자열." },

@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.github.leejaehyeok97.configguard.AnalysisRequest;
 import io.github.leejaehyeok97.configguard.ConfigGuard;
+import io.github.leejaehyeok97.configguard.model.Rule;
 import io.github.leejaehyeok97.configguard.report.JsonRenderer;
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -160,7 +161,7 @@ class MainTest {
 
     assertThat(result.exitCode()).isEqualTo(ExitCodes.OK);
     assertThat(result.out().lines())
-        .hasSize(5)
+        .hasSize(Rule.values().length)
         .anySatisfy(l -> assertThat(l).startsWith("CG001  MISSING_KEY").contains("ERROR"))
         .allSatisfy(l -> assertThat(l.length()).isGreaterThan(35));
   }

@@ -16,7 +16,8 @@ class RuleTest {
             org.assertj.core.groups.Tuple.tuple("CG002", Severity.ERROR),
             org.assertj.core.groups.Tuple.tuple("CG003", Severity.WARNING),
             org.assertj.core.groups.Tuple.tuple("CG004", Severity.INFO),
-            org.assertj.core.groups.Tuple.tuple("CG005", Severity.INFO));
+            org.assertj.core.groups.Tuple.tuple("CG005", Severity.INFO),
+            org.assertj.core.groups.Tuple.tuple("CG006", Severity.ERROR));
   }
 
   @Test

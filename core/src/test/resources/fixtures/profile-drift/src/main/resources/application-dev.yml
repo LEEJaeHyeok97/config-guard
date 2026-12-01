@@ -1,0 +1,13 @@
+cache:
+  ttl: 60
+mail:
+  host: ${MAIL_HOST}
+hosts:
+  - a.internal
+  - b.internal
+  - c.internal
+feature:
+  flags:
+    beta: true
+timeouts:
+  readMs: 1000

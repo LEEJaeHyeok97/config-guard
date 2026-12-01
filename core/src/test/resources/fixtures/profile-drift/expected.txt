@@ -1,0 +1,14 @@
+# CG006: 한 프로필에만 있는 키를 없는 쪽 프로필에 보고한다
+# dev에만 있음: cache.ttl, feature.flags.beta (설정 파일), redis.password (환경변수 REDIS_PASSWORD)
+prod ERROR CG006 cache.ttl
+prod ERROR CG006 feature.flags.beta
+prod ERROR CG006 redis.password
+# prod에만 있음: payment.url
+dev ERROR CG006 payment.url
+# payment.api-key는 dev에만(PAYMENT_APIKEY) 있지만 CG001로 이미 보고되므로 CG006을 중복으로 내지 않는다
+prod ERROR CG001 payment.api-key
+# 보고하지 않는 것:
+#  - MAIL_HOST: dev 설정 값의 ${MAIL_HOST}가 참조하는 환경변수. mail.host 키는 두 프로필에 다 있다
+#  - SPRING_PROFILES_ACTIVE: 프로필 활성화 키
+#  - hosts: 리스트 길이만 다르다 (리스트 단위로 비교)
+#  - timeouts.readMs / timeouts.read-ms: relaxed binding으로 같은 키
