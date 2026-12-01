@@ -79,3 +79,24 @@ config-guard:
 ## 환경변수 목록을 정확하게
 
 결과의 정확도는 환경변수 목록이 실제 배포 환경과 얼마나 같은지에 달려 있다. 가능하면 배포 설정(Helm values, Terraform, ECS task definition)에서 이름 목록을 생성해 커밋하거나 CI 단계에서 만든다. 값은 절대 목록에 넣지 않는다.
+
+### 레포 secret에 .env를 통째로 둔 경우
+
+배포가 레포 secret(예: `DEV_DOTENV`, `PROD_DOTENV`)의 내용을 서버의 `.env`로 쓴다면, CI에서 같은 secret을 목록 파일로 넘기면 된다. 저장소에 커밋된 `deploy/*.env.keys`를 CI 안에서만 덮어쓰므로 `build.gradle.kts`는 그대로다.
+
+```yaml
+      - name: Env names from secrets
+        env:
+          DEV_DOTENV: ${{ secrets.DEV_DOTENV }}
+          PROD_DOTENV: ${{ secrets.PROD_DOTENV }}
+        run: |
+          printf '%s\n' "$DEV_DOTENV"  > deploy/dev.env.keys
+          printf '%s\n' "$PROD_DOTENV" > deploy/prod.env.keys
+
+      - uses: LEEJaeHyeok97/config-guard/action@v0
+```
+
+- config-guard는 이름만 읽고 값은 버린다. 따옴표로 감싼 여러 줄 값(인증서, 개인 키)도 값으로 처리한다(0.2.1부터). **0.2.0은 여러 줄 값의 일부를 리포트에 출력할 수 있으니 쓰지 않는다.**
+- 파일은 잡이 끝나면 러너와 함께 사라진다. 그래도 같은 잡에서 파일을 출력(`cat`)하거나 아티팩트로 올리지 않는다.
+- 포크 PR에는 secret이 전달되지 않아 빈 목록이 된다. 위 "포크 PR" 절을 참고한다.
+- secret과 실제 서버의 `.env`가 같다는 전제다. 서버에서 `.env`를 직접 고치면 CI는 그 차이를 모른다.
