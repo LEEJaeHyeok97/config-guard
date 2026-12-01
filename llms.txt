@@ -23,6 +23,7 @@
 - [규칙 CG003 CONDITIONAL_KEY](docs/reference/rules/CG003.md)
 - [규칙 CG004 UNUSED_KEY](docs/reference/rules/CG004.md)
 - [규칙 CG005 UNANALYZABLE](docs/reference/rules/CG005.md)
+- [규칙 CG006 PROFILE_DRIFT](docs/reference/rules/CG006.md)
 - [키 정규화](docs/reference/key-normalization.md): relaxed binding, 환경변수 ↔ 키
 - [설정 소스](docs/reference/config-sources.md): 읽는 파일, 프로필 병합, 플레이스홀더
 - [키 추출](docs/reference/key-extraction.md): @Value, Environment, @ConfigurationProperties, 조건부 강등
