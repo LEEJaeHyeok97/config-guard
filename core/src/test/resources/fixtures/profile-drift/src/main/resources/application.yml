@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: drift
+shared:
+  region: ap-northeast-2

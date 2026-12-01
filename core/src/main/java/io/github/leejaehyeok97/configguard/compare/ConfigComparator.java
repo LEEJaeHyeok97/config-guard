@@ -24,7 +24,7 @@ import java.util.Map;
 import java.util.Set;
 import org.jspecify.annotations.Nullable;
 
-/** 프로필마다 필요한 키와 제공되는 키를 비교한다 (명세 6.5). */
+/** 프로필마다 필요한 키와 제공되는 키를 비교하고, 프로필끼리 제공 키를 비교한다 (명세 6.5). */
 public final class ConfigComparator {
 
   private final ExtractionResult code;
@@ -63,6 +63,9 @@ public final class ConfigComparator {
       }
       unusedKeys(profile, config, findings, unusedDefaults);
     }
+    findings.addAll(
+        ProfileDrift.find(
+            options.profiles(), sources, options.envVarsByProfile(), filters, findings));
     for (ProvidedKey key : unusedDefaults.values()) {
       findings.add(unused(Report.ALL_PROFILES, key));
     }

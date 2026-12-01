@@ -128,4 +128,99 @@ class ConfigComparatorTest {
     assertThatThrownBy(() -> new CompareOptions(List.of(), Map.of(), List.of(), List.of()))
         .isInstanceOf(IllegalArgumentException.class);
   }
+
+  private Report compareProfiles(
+      List<String> profiles, Map<String, Set<String>> env, List<String> ignore) throws Exception {
+    Path resources = dir.resolve("src/main/resources");
+    Files.writeString(
+        resources.resolve("application-dev.yml"),
+        """
+        cache.ttl: 60
+        hosts: [a, b, c]
+        legacy.dev-only: true
+        """);
+    Files.writeString(
+        resources.resolve("application-prod.yml"),
+        """
+        hosts: [a]
+        """);
+    sources = ConfigSources.load(dir, List.of(resources));
+    return compare(List.of(), new CompareOptions(profiles, env, ignore, List.of()));
+  }
+
+  private static Finding drift(Report report, String key) {
+    return report.findings().stream()
+        .filter(f -> f.ruleId().equals("CG006") && f.key().equals(key))
+        .findFirst()
+        .orElseThrow();
+  }
+
+  private static List<String> driftLines(Report report) {
+    return lines(report).stream().filter(l -> l.contains(" CG006 ")).toList();
+  }
+
+  @Test
+  void profileDriftNeedsAtLeastTwoProfiles() throws Exception {
+    assertThat(driftLines(compareProfiles(List.of("dev"), Map.of(), List.of()))).isEmpty();
+  }
+
+  @Test
+  void profileDriftReportsKeysOnlyOtherProfilesHave() throws Exception {
+    Report report =
+        compareProfiles(
+            List.of("dev", "prod"),
+            Map.of("dev", Set.of("REDIS_PASSWORD"), "prod", Set.of("SPRING_PROFILES_ACTIVE")),
+            List.of("legacy.*"));
+
+    assertThat(driftLines(report))
+        .containsExactly("prod CG006 cache.ttl", "prod CG006 redis.password");
+    Finding fromYaml = drift(report, "cache.ttl");
+    assertThat(fromYaml.message()).isEqualTo("dev에는 있지만 prod에는 없음");
+    assertThat(fromYaml.location()).hasToString("src/main/resources/application-dev.yml:1");
+    assertThat(fromYaml.suggestions())
+        .singleElement()
+        .satisfies(
+            s -> {
+              assertThat(s.kind()).isEqualTo(SuggestionKind.ADD_YAML_KEY);
+              assertThat(s.file()).isEqualTo("src/main/resources/application-prod.yml");
+            });
+    Finding fromEnv = drift(report, "redis.password");
+    assertThat(fromEnv.message()).isEqualTo("dev에는 환경변수 REDIS_PASSWORD로 있지만 prod에는 없음");
+    assertThat(fromEnv.location()).isNull();
+    assertThat(fromEnv.suggestions())
+        .singleElement()
+        .satisfies(
+            s -> {
+              assertThat(s.kind()).isEqualTo(SuggestionKind.ADD_ENV_VAR);
+              assertThat(s.target()).isEqualTo("REDIS_PASSWORD");
+            });
+  }
+
+  @Test
+  void profileWithoutEnvFileIsNotComparedOnEnvOnlyKeys() throws Exception {
+    Report report =
+        compareProfiles(
+            List.of("dev", "prod", "stage"), Map.of("dev", Set.of("REDIS_PASSWORD")), List.of());
+
+    // stage와 prod는 환경변수 목록이 없으므로 redis.password(dev의 환경변수)는 모른다.
+    // 설정 파일 키는 비교한다. 여러 프로필에 있으면 한 Finding에 모은다.
+    assertThat(driftLines(report))
+        .containsExactly(
+            "prod CG006 cache.ttl",
+            "prod CG006 legacy.dev-only",
+            "stage CG006 cache.ttl",
+            "stage CG006 hosts",
+            "stage CG006 legacy.dev-only");
+    assertThat(drift(report, "hosts").message()).isEqualTo("dev, prod에는 있지만 stage에는 없음");
+  }
+
+  @Test
+  void collapseListKeepsOnlyTheListItself() {
+    assertThat(ProfileDrift.collapseList("a.list[0].b")).isEqualTo("a.list");
+    assertThat(ProfileDrift.collapseList("a.map[x.y].b")).isEqualTo("a.map[x.y].b");
+    assertThat(ProfileDrift.collapseList("a.map[x][2]")).isEqualTo("a.map[x]");
+    assertThat(ProfileDrift.collapseList("a[]")).isEqualTo("a[]");
+    assertThat(ProfileDrift.collapseList("a[1")).isEqualTo("a[1");
+    assertThat(ProfileDrift.collapseList("plain.key")).isEqualTo("plain.key");
+  }
 }
