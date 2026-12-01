@@ -78,7 +78,7 @@
       "required": ["code", "profile", "message"],
       "additionalProperties": false,
       "properties": {
-        "code": { "enum": ["ENV_CHECK_SKIPPED"] },
+        "code": { "enum": ["ENV_CHECK_SKIPPED", "ENV_LINES_SKIPPED"] },
         "profile": { "type": "string", "minLength": 1 },
         "message": { "type": "string" }
       }

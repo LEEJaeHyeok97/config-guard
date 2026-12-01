@@ -41,7 +41,7 @@
 | `findings[].key` | 정규형 설정 키. CG002는 환경변수 이름. 모르면 `""` |
 | `findings[].location` | 프로젝트 루트 기준 상대 경로와 1부터 시작하는 라인. 모르면 `null` |
 | `findings[].suggestions` | 기계가 바로 적용할 수 있는 수정. **ERROR는 항상 1개 이상** |
-| `notices[]` | 규칙 위반이 아닌 안내. 지금은 `ENV_CHECK_SKIPPED`뿐 |
+| `notices[]` | 규칙 위반이 아닌 안내. `ENV_CHECK_SKIPPED`(환경변수 목록 파일 없음), `ENV_LINES_SKIPPED`(환경변수 목록 파일에서 이름으로 읽지 못한 줄을 건너뜀. 메시지에 줄 번호만 있다) |
 
 정렬: 지정한 프로필 순서(공통 `*`은 마지막) → 심각도(ERROR, WARNING, INFO) → 규칙 ID → 키.
 

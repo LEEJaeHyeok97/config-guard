@@ -12,6 +12,9 @@ public record Notice(String code, String profile, String message) {
 
   public static final String ENV_CHECK_SKIPPED = "ENV_CHECK_SKIPPED";
 
+  /** 환경변수 목록 파일에서 이름으로 읽지 못한 줄을 건너뛰었다. 메시지에는 줄 번호만 넣고 내용은 넣지 않는다. */
+  public static final String ENV_LINES_SKIPPED = "ENV_LINES_SKIPPED";
+
   public Notice {
     requireNonNull(code, "code");
     requireNonNull(profile, "profile");
