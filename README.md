@@ -94,7 +94,7 @@ The PR comment shows a table per profile. A real example: [#17](https://github.c
 | [CG003](docs/reference/rules/CG003.md) CONDITIONAL_KEY | WARNING | A conditional key is missing |
 | [CG004](docs/reference/rules/CG004.md) UNUSED_KEY | INFO | A key is in the config but no code uses it |
 | [CG005](docs/reference/rules/CG005.md) UNANALYZABLE | INFO | A place that could not be analyzed and was skipped, such as SpEL or dynamic keys |
-| [CG006](docs/reference/rules/CG006.md) PROFILE_DRIFT | WARNING | A key (config file or environment variable) that one profile has and another profile lacks |
+| [CG006](docs/reference/rules/CG006.md) PROFILE_DRIFT | ERROR | A key (config file or environment variable) that one profile has and another profile lacks |
 
 `config-guard explain CG001` prints the same rule document in the terminal.
 

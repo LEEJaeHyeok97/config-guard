@@ -11,7 +11,7 @@ public enum Rule {
   CONDITIONAL_KEY("CG003", Severity.WARNING),
   UNUSED_KEY("CG004", Severity.INFO),
   UNANALYZABLE("CG005", Severity.INFO),
-  PROFILE_DRIFT("CG006", Severity.WARNING);
+  PROFILE_DRIFT("CG006", Severity.ERROR);
 
   private final String id;
   private final Severity defaultSeverity;

@@ -21,7 +21,7 @@ import java.util.TreeMap;
 import org.jspecify.annotations.Nullable;
 
 /**
- * CG006: 프로필끼리 제공 키를 비교한다 (명세 6.5). 한 프로필에는 있고 다른 프로필에는 없는 키를, 없는 쪽 프로필에 WARNING으로 보고한다.
+ * CG006: 프로필끼리 제공 키를 비교한다 (명세 6.5). 한 프로필에는 있고 다른 프로필에는 없는 키를, 없는 쪽 프로필에 ERROR로 보고한다.
  *
  * <p>프로필이 제공하는 키 = 유효 설정 키 ∪ 환경변수 이름을 relaxed binding으로 바꾼 키. 다음은 비교하지 않는다.
  *
@@ -187,7 +187,7 @@ final class ProfileDrift {
     }
     return new Finding(
         Rule.PROFILE_DRIFT.id(),
-        Severity.WARNING,
+        Severity.ERROR,
         target,
         source.key(),
         source.location(),

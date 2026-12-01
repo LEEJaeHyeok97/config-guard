@@ -7,7 +7,7 @@
 
 ### Added
 
-- 규칙 CG006 PROFILE_DRIFT (WARNING): 검사하는 프로필끼리 설정 파일 키와 환경변수 이름을 합쳐 비교해서, 한 프로필에만 있는 키를 없는 쪽 프로필에 경고한다. 프로필을 2개 이상 검사하면 자동으로 동작하고, 의도한 차이는 `ignoreKeys`로 뺀다. JSON 스키마의 `ruleId`/`rule`에 `CG006`/`PROFILE_DRIFT`를 추가했다(schemaVersion은 1 그대로).
+- 규칙 CG006 PROFILE_DRIFT (ERROR): 검사하는 프로필끼리 설정 파일 키와 환경변수 이름을 합쳐 비교해서, 한 프로필에만 있는 키를 없는 쪽 프로필에 ERROR로 보고한다. 프로필을 2개 이상 검사하면 자동으로 동작한다. **기존 프로젝트도 프로필 간 차이가 있으면 `configGuardCheck`·CLI가 실패한다.** 의도한 차이는 `ignoreKeys`로 뺀다. JSON 스키마의 `ruleId`/`rule`에 `CG006`/`PROFILE_DRIFT`를 추가했다(schemaVersion은 1 그대로).
 
 - 영어 문서: `README.md`를 영어로 쓰고 한국어 README는 `README.ko.md`로 옮겼다. Gradle DSL 레퍼런스 영어판 `docs/reference/gradle-dsl.en.md`를 추가했다.
 

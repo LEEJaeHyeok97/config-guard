@@ -16,7 +16,7 @@ Spring Boot 애플리케이션이 배포 전에 환경별 설정 누락을 잡�
 
 "코드가 요구하는 설정 키"와 "환경별로 실제 제공되는 설정 키"를 정적으로 비교해서, 누락을 CI(Continuous Integration, 지속적 통합) 단계에서 실패시킨다.
 
-또한 환경끼리(예: dev와 prod) 제공되는 설정 키(설정 파일 키 + 환경변수 이름)를 비교해서, 한 환경에만 있는 키를 경고한다. (M11 추가)
+또한 환경끼리(예: dev와 prod) 제공되는 설정 키(설정 파일 키 + 환경변수 이름)를 비교해서, 한 환경에만 있는 키를 CI 단계에서 실패시킨다. (M11 추가)
 
 ### 성공 기준
 
@@ -135,7 +135,7 @@ record Suggestion(
 | CG003 | CONDITIONAL_KEY | WARNING |
 | CG004 | UNUSED_KEY | INFO |
 | CG005 | UNANALYZABLE | INFO |
-| CG006 | PROFILE_DRIFT | WARNING |
+| CG006 | PROFILE_DRIFT | ERROR |
 
 규칙 ID는 한 번 공개하면 의미를 바꾸지 않는다. 규칙마다 `docs/reference/rules/CGxxx.md`가 있어야 한다.
 
@@ -219,7 +219,7 @@ Spring Boot relaxed binding 규칙을 따른다.
 
 | 조건 | Finding |
 |---|---|
-| 다른 프로필에는 제공되는데 이 프로필에는 제공되지 않는 키 | WARNING PROFILE_DRIFT (없는 쪽 프로필에 보고) |
+| 다른 프로필에는 제공되는데 이 프로필에는 제공되지 않는 키 | ERROR PROFILE_DRIFT (없는 쪽 프로필에 보고) |
 
 - 프로필이 제공하는 키 = 유효 키 집합 ∪ 환경변수 이름을 relaxed binding으로 바꾼 키. relaxed binding으로 비교한다.
 - 제외: 그 프로필 설정 값의 `${ENV}`가 참조하는 환경변수, 프로필 활성화 키(`spring.profiles.*`, `spring.config.activate.*`), 같은 프로필·같은 키로 이미 나온 MISSING_KEY / MISSING_ENV_VAR / CONDITIONAL_KEY.

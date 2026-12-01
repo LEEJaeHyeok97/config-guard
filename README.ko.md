@@ -90,7 +90,7 @@ PR 코멘트는 프로필별 표로 나온다. 실제 예: [#17](https://github.
 | [CG003](docs/reference/rules/CG003.md) CONDITIONAL_KEY | WARNING | 조건부 키가 없다 |
 | [CG004](docs/reference/rules/CG004.md) UNUSED_KEY | INFO | 설정에 있는데 코드가 쓰지 않는 키 |
 | [CG005](docs/reference/rules/CG005.md) UNANALYZABLE | INFO | SpEL, 동적 키처럼 분석하지 못하고 건너뛴 곳 |
-| [CG006](docs/reference/rules/CG006.md) PROFILE_DRIFT | WARNING | 한 프로필에는 있고 다른 프로필에는 없는 키 (설정 파일 키 + 환경변수) |
+| [CG006](docs/reference/rules/CG006.md) PROFILE_DRIFT | ERROR | 한 프로필에는 있고 다른 프로필에는 없는 키 (설정 파일 키 + 환경변수) |
 
 `config-guard explain CG001`이 같은 규칙 문서를 터미널에 출력한다.
 

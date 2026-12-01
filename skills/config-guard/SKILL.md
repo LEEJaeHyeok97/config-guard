@@ -43,7 +43,7 @@ JSON의 `findings[]`에서 `severity`를 본다.
 | CG003 | WARNING | 조건부(`@ConditionalOnProperty`/`@Profile`) 키가 없다 |
 | CG004 | INFO | 설정에 있는데 코드가 쓰지 않는 키 |
 | CG005 | INFO | 정적으로 분석하지 못한 곳 (SpEL, 동적 키) |
-| CG006 | WARNING | 한 프로필에는 있고 다른 프로필에는 없는 키. `message`에 어느 프로필에 있는지 나온다 |
+| CG006 | ERROR | 한 프로필에는 있고 다른 프로필에는 없는 키. `message`에 어느 프로필에 있는지 나온다 |
 
 모르는 규칙은 `java -jar config-guard-all.jar explain <ruleId>`로 설명을 본다.
 
@@ -56,7 +56,7 @@ JSON의 `findings[]`에서 `severity`를 본다.
 3. ERROR가 0이 될 때까지 반복한다. 종료 코드 0이 목표다.
 4. 끝나면 사람에게 알린다: 어떤 키를 추가했는지, **배포 환경에 실제 값을 넣어야 하는 환경변수 이름 목록**.
 5. CG003 WARNING은 조건이 그 프로필에서 켜지는지 확인한 뒤에만 고친다.
-6. CG006 WARNING은 그 차이가 의도된 것인지(dev 전용 설정 등) 사람에게 확인한 뒤에만 고친다. 의도된 차이라면 고치지 말고 `ignoreKeys`에 넣을지 사람에게 제안한다.
+6. CG006 ERROR는 다른 ERROR와 달리 바로 고치지 않는다. 그 차이가 의도된 것인지(dev 전용 설정 등) 사람에게 먼저 확인한다. 필요한 키라면 suggestion대로 추가하고, 의도된 차이라면 그 키만 가리키는 가장 좁은 패턴으로 `ignoreKeys`에 넣자고 사람에게 제안한다.
 
 ## 하지 말 것
 
