@@ -4,7 +4,7 @@
 
 ```kotlin
 plugins {
-    id("io.github.leejaehyeok97.config-guard") version "0.1.1"
+    id("io.github.leejaehyeok97.config-guard") version "0.2.0"
 }
 
 configGuard {

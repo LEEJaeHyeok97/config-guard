@@ -31,15 +31,15 @@ config-guard는 애플리케이션을 띄우지 않고 이 두 집합을 프로�
 Java 17 이상이면 jar 하나로 돌아간다.
 
 ```bash
-curl -LO https://github.com/LEEJaeHyeok97/config-guard/releases/download/v0.1.1/config-guard-0.1.1-all.jar
-java -jar config-guard-0.1.1-all.jar check /path/to/your-app --profile prod
+curl -LO https://github.com/LEEJaeHyeok97/config-guard/releases/download/v0.2.0/config-guard-0.2.0-all.jar
+java -jar config-guard-0.2.0-all.jar check /path/to/your-app --profile prod
 ```
 
 ### Gradle 플러그인
 
 ```kotlin
 plugins {
-    id("io.github.leejaehyeok97.config-guard") version "0.1.1"
+    id("io.github.leejaehyeok97.config-guard") version "0.2.0"
 }
 
 configGuard {
@@ -99,7 +99,7 @@ PR 코멘트는 프로필별 표로 나온다. 실제 예: [#17](https://github.
 에이전트가 사람에게 묻지 않고 고칠 수 있게 만들었다.
 
 ```bash
-java -jar config-guard-0.1.1-all.jar check . --profile prod --env-file prod=deploy/prod.env.keys --format json
+java -jar config-guard-0.2.0-all.jar check . --profile prod --env-file prod=deploy/prod.env.keys --format json
 ```
 
 - **안정적인 JSON**: stdout에는 JSON만 나온다. [스키마](schema/report.schema.json)(`schemaVersion: "1"`)를 공개한다.

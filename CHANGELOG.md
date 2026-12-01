@@ -5,11 +5,16 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-01
+
 ### Added
 
 - 규칙 CG006 PROFILE_DRIFT (ERROR): 검사하는 프로필끼리 설정 파일 키와 환경변수 이름을 합쳐 비교해서, 한 프로필에만 있는 키를 없는 쪽 프로필에 ERROR로 보고한다. 프로필을 2개 이상 검사하면 자동으로 동작한다. **기존 프로젝트도 프로필 간 차이가 있으면 `configGuardCheck`·CLI가 실패한다.** 의도한 차이는 `ignoreKeys`로 뺀다. JSON 스키마의 `ruleId`/`rule`에 `CG006`/`PROFILE_DRIFT`를 추가했다(schemaVersion은 1 그대로).
-
 - 영어 문서: `README.md`를 영어로 쓰고 한국어 README는 `README.ko.md`로 옮겼다. Gradle DSL 레퍼런스 영어판 `docs/reference/gradle-dsl.en.md`를 추가했다.
+
+### 업그레이드 안내
+
+- 0.1.x에서 올리면 CG006 때문에 빌드가 새로 실패할 수 있다. 먼저 리포트의 CG006을 보고, 필요한 키는 빠진 프로필에 추가하고, 일부러 다른 키(dev 전용 로그 레벨 등)는 가장 좁은 패턴으로 `ignoreKeys`(`--ignore`)에 넣는다. 프로필을 하나만 검사하면 CG006은 동작하지 않는다.
 
 ## [0.1.1] - 2026-11-22
 
@@ -42,6 +47,7 @@
 - 릴리스 설정: 태그 푸시 시 CLI jar를 GitHub Release에 첨부하는 워크플로, Gradle Plugin Portal 배포 설정(core를 플러그인 jar에 포함, artifactId `config-guard-gradle-plugin`) (M9)
 - Agent Skill 평가 `evals/`: 과제 프로젝트 5개, 실행·채점 스크립트(`run.sh`, `score.py`, `report.py`), 결과 `evals/RESULTS.md` (M10)
 
-[Unreleased]: https://github.com/LEEJaeHyeok97/config-guard/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/LEEJaeHyeok97/config-guard/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/LEEJaeHyeok97/config-guard/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/LEEJaeHyeok97/config-guard/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/LEEJaeHyeok97/config-guard/releases/tag/v0.1.0

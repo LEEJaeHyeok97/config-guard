@@ -8,7 +8,7 @@ Gradle Plugin Portal에서 받는다. 내 프로젝트의 `build.gradle.kts`:
 
 ```kotlin
 plugins {
-    id("io.github.leejaehyeok97.config-guard") version "0.1.1"
+    id("io.github.leejaehyeok97.config-guard") version "0.2.0"
 }
 
 configGuard {
