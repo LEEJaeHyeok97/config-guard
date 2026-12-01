@@ -31,15 +31,15 @@ It works with key names only. **It never reads or prints configuration values.**
 Runs as a single jar on Java 17 or later.
 
 ```bash
-curl -LO https://github.com/LEEJaeHyeok97/config-guard/releases/download/v0.1.1/config-guard-0.1.1-all.jar
-java -jar config-guard-0.1.1-all.jar check /path/to/your-app --profile prod
+curl -LO https://github.com/LEEJaeHyeok97/config-guard/releases/download/v0.2.0/config-guard-0.2.0-all.jar
+java -jar config-guard-0.2.0-all.jar check /path/to/your-app --profile prod
 ```
 
 ### Gradle plugin
 
 ```kotlin
 plugins {
-    id("io.github.leejaehyeok97.config-guard") version "0.1.1"
+    id("io.github.leejaehyeok97.config-guard") version "0.2.0"
 }
 
 configGuard {
@@ -103,7 +103,7 @@ The PR comment shows a table per profile. A real example: [#17](https://github.c
 Built so that an agent can fix problems without asking a human.
 
 ```bash
-java -jar config-guard-0.1.1-all.jar check . --profile prod --env-file prod=deploy/prod.env.keys --format json
+java -jar config-guard-0.2.0-all.jar check . --profile prod --env-file prod=deploy/prod.env.keys --format json
 ```
 
 - **Stable JSON**: stdout contains only JSON. The [schema](schema/report.schema.json) (`schemaVersion: "1"`) is published.
