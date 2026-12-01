@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-01
+
 ### Security
 
 - `.env` 형식 환경변수 목록에서 따옴표로 감싼 여러 줄 값(인증서, 개인 키 등)의 본문 줄을 환경변수 이름으로 읽었다. 0.2.0에서는 이 이름이 CG006 메시지와 키로 콘솔·Markdown(PR 코멘트)·JSON 리포트에 출력될 수 있었다. 이제 닫는 따옴표까지 값으로 보고 버린다. 실제 `.env`를 `--env-file`/`envFiles`로 넘기고 여러 줄 값이 있었다면 0.2.0의 CI 로그·잡 요약·PR 코멘트를 확인하고, 노출된 값은 교체한다.
@@ -55,7 +57,8 @@
 - 릴리스 설정: 태그 푸시 시 CLI jar를 GitHub Release에 첨부하는 워크플로, Gradle Plugin Portal 배포 설정(core를 플러그인 jar에 포함, artifactId `config-guard-gradle-plugin`) (M9)
 - Agent Skill 평가 `evals/`: 과제 프로젝트 5개, 실행·채점 스크립트(`run.sh`, `score.py`, `report.py`), 결과 `evals/RESULTS.md` (M10)
 
-[Unreleased]: https://github.com/LEEJaeHyeok97/config-guard/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/LEEJaeHyeok97/config-guard/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/LEEJaeHyeok97/config-guard/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/LEEJaeHyeok97/config-guard/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/LEEJaeHyeok97/config-guard/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/LEEJaeHyeok97/config-guard/releases/tag/v0.1.0
